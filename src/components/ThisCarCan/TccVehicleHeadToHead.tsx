@@ -77,26 +77,28 @@ const ORDER: CostKey[] = [
 ];
 
 const DATA: Matchup[] = [
+  // Figures: Rewiring vehicle cost model, "Compare cars" tab (Josh, 17 Dec 2026), 10,507 km/yr.
+  // Spec = upfront cost incl. on-road costs for the first, second and fourth matchups.
   {
     cat: "Small car",
     ice: {
-      name: "Honda Jazz", type: "Petrol", spec: "$30,700 upfront", img: `${CDN}/honda-jazz.png`,
+      name: "Honda Jazz", type: "Petrol", spec: "$31,576 upfront", img: `${CDN}/honda-jazz.png`,
       c: { maintenance: 1072, petrol: 2048, diesel: 0, electricity: 0, rucs: 0, fuelCrisis: 518 },
     },
     ev: {
-      name: "BYD Atto 1", type: "Electric", spec: "$29,990 · 220 km range", img: `${CDN}/byd-atto-1.png`,
-      c: { maintenance: 693, petrol: 0, diesel: 0, electricity: 605, rucs: 799, fuelCrisis: 0 },
+      name: "Geely EX2", type: "Electric", spec: "$33,889 upfront", img: `${CDN}/geely-ex2.png`,
+      c: { maintenance: 693, petrol: 0, diesel: 0, electricity: 626, rucs: 799, fuelCrisis: 0 },
     },
   },
   {
     cat: "Medium SUV",
     ice: {
-      name: "Toyota RAV4", type: "Hybrid", spec: "$57,990 upfront", img: `${CDN}/toyota-rav4.png`,
+      name: "Toyota RAV4", type: "Hybrid", spec: "$50,909 upfront", img: `${CDN}/toyota-rav4.png`,
       c: { maintenance: 967, petrol: 1661, diesel: 0, electricity: 0, rucs: 0, fuelCrisis: 420 },
     },
     ev: {
-      name: "Tesla Model Y", type: "Electric", spec: "$68,799 upfront", img: `${CDN}/tesla-model-y.png`,
-      c: { maintenance: 788, petrol: 0, diesel: 0, electricity: 560, rucs: 799, fuelCrisis: 0 },
+      name: "Toyota BZ4X", type: "Electric", spec: "$57,889 upfront", img: `${CDN}/toyota-bz4x.png`,
+      c: { maintenance: 788, petrol: 0, diesel: 0, electricity: 703, rucs: 799, fuelCrisis: 0 },
     },
   },
   {
@@ -110,6 +112,17 @@ const DATA: Matchup[] = [
       c: { maintenance: 988, petrol: 0, diesel: 0, electricity: 808, rucs: 799, fuelCrisis: 0 },
     },
   },
+  {
+    cat: "Van",
+    ice: {
+      name: "Toyota Hiace", type: "Diesel", spec: "$59,059 upfront", img: `${CDN}/toyota-hiace.png`,
+      c: { maintenance: 1524, petrol: 0, diesel: 2054, electricity: 0, rucs: 799, fuelCrisis: 2274 },
+    },
+    ev: {
+      name: "Farizon V7E", type: "Electric", spec: "$56,927 upfront", img: `${CDN}/farizon-v7e.png`,
+      c: { maintenance: 988, petrol: 0, diesel: 0, electricity: 822, rucs: 799, fuelCrisis: 0 },
+    },
+  },
 ];
 
 const roundUp100 = (n: number) => Math.ceil(n / 100) * 100;
@@ -119,7 +132,7 @@ export default function TccVehicleHeadToHead(props: TccVehicleHeadToHeadProps) {
   const {
     eyebrow = "Running costs · New Zealand · 2026",
     heading = "Petrol vs electric — same category, very different running costs.",
-    subtitle = "Three head-to-head matchups for popular New Zealand vehicles, based on Rewiring Aotearoa's 2026 cost model.",
+    subtitle = "Four head-to-head matchups for popular New Zealand vehicles, based on Rewiring Aotearoa's 2026 cost model.",
     bauLabel = "Normal prices",
     crisisLabel = "2026 fuel shock",
     footnote = "Sources: Rewiring Aotearoa vehicle cost model (NZ, 2026). BAU prices: $2.63/L petrol, $1.90/L diesel, $0.26/kWh grid electricity. Fuel-shock scenario: $3.30/L petrol, $4.00/L diesel.",

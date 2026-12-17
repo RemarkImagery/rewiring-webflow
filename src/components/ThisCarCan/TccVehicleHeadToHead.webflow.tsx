@@ -5,7 +5,7 @@ import { declareComponent } from "@webflow/react";
 export default declareComponent(TccVehicleHeadToHead, {
   name: "TCC Vehicle Head to Head",
   description:
-    "Three head-to-head vehicle matchups (Small car / Medium SUV / Ute) comparing petrol vs electric yearly running costs, with a toggle between normal prices and the 2026 fuel shock scenario.",
+    "Four head-to-head vehicle matchups (Small car / Medium SUV / Ute / Van) comparing petrol vs electric yearly running costs, with a toggle between normal prices and the 2026 fuel shock scenario.",
   group: "This Car Can",
   options: { ssr: false },
   props: {
@@ -22,7 +22,7 @@ export default declareComponent(TccVehicleHeadToHead, {
     subtitle: props.RichText({
       name: "Subtitle",
       defaultValue:
-        "Three head-to-head matchups for popular New Zealand vehicles, based on Rewiring Aotearoa's 2026 cost model.",
+        "Four head-to-head matchups for popular New Zealand vehicles, based on Rewiring Aotearoa's 2026 cost model.",
       group: "Content",
     }),
     bauLabel: props.Text({

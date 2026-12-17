@@ -50,13 +50,17 @@ interface Row {
 
 const CDN = "https://rewiring-fuel-worker.oj-f3d.workers.dev/cars";
 
+// Same figures as TccVehicleHeadToHead: Rewiring vehicle cost model, "Compare cars" tab,
+// 10,507 km/yr (Josh, 17 Dec 2026). total = yearly cost incl. the fuel shock premium.
 const DATA: Row[] = [
-  { name: "Honda Jazz\n(petrol)",          maintenance: 1460, petrol: 2791, diesel: 0,    electricity: 0,   rucs: 0,    fuelCrisis: 706,  total: "$4,957 (+$706)",   image: `${CDN}/honda-jazz.png` },
-  { name: "BYD Atto 1\n(electric)",        maintenance: 1033, petrol: 0,    diesel: 0,    electricity: 645, rucs: 1088, fuelCrisis: 0,    total: "$2,766 (+$0)",     image: `${CDN}/byd-atto-1.png` },
-  { name: "Toyota RAV4\n(hybrid)",         maintenance: 1317, petrol: 2263, diesel: 0,    electricity: 0,   rucs: 0,    fuelCrisis: 572,  total: "$4,152 (+$572)",   image: `${CDN}/toyota-rav4.png` },
-  { name: "Tesla Model Y\n(electric)",     maintenance: 1033, petrol: 0,    diesel: 0,    electricity: 597, rucs: 1088, fuelCrisis: 0,    total: "$2,718 (+$0)",     image: `${CDN}/tesla-model-y.png` },
-  { name: "Ford Ranger\n(diesel)",         maintenance: 2076, petrol: 0,    diesel: 2908, electricity: 0,   rucs: 1088, fuelCrisis: 3220, total: "$9,292 (+$3,220)", image: `${CDN}/ford-ranger.png` },
-  { name: "Geely Riddara RD6\n(electric)", maintenance: 1033, petrol: 0,    diesel: 0,    electricity: 861, rucs: 1088, fuelCrisis: 0,    total: "$2,983 (+$0)",     image: `${CDN}/geely-riddara-rd6.png` },
+  { name: "Honda Jazz\n(petrol)", maintenance: 1072, petrol: 2048, diesel: 0, electricity: 0, rucs: 0, fuelCrisis: 518, total: "$3,638 (+$518)", image: `${CDN}/honda-jazz.png` },
+  { name: "Geely EX2\n(electric)", maintenance: 693, petrol: 0, diesel: 0, electricity: 626, rucs: 799, fuelCrisis: 0, total: "$2,118 (+$0)", image: `${CDN}/geely-ex2.png` },
+  { name: "Toyota RAV4\n(hybrid)", maintenance: 967, petrol: 1661, diesel: 0, electricity: 0, rucs: 0, fuelCrisis: 420, total: "$3,048 (+$420)", image: `${CDN}/toyota-rav4.png` },
+  { name: "Toyota BZ4X\n(electric)", maintenance: 788, petrol: 0, diesel: 0, electricity: 703, rucs: 799, fuelCrisis: 0, total: "$2,290 (+$0)", image: `${CDN}/toyota-bz4x.png` },
+  { name: "Ford Ranger\n(diesel)", maintenance: 1524, petrol: 0, diesel: 2134, electricity: 0, rucs: 799, fuelCrisis: 2363, total: "$6,820 (+$2,363)", image: `${CDN}/ford-ranger.png` },
+  { name: "Geely Riddara RD6\n(electric)", maintenance: 988, petrol: 0, diesel: 0, electricity: 808, rucs: 799, fuelCrisis: 0, total: "$2,595 (+$0)", image: `${CDN}/geely-riddara-rd6.png` },
+  { name: "Toyota Hiace\n(diesel)", maintenance: 1524, petrol: 0, diesel: 2054, electricity: 0, rucs: 799, fuelCrisis: 2274, total: "$6,651 (+$2,274)", image: `${CDN}/toyota-hiace.png` },
+  { name: "Farizon V7E\n(electric)", maintenance: 988, petrol: 0, diesel: 0, electricity: 822, rucs: 799, fuelCrisis: 0, total: "$2,609 (+$0)", image: `${CDN}/farizon-v7e.png` },
 ];
 
 const STACK_ORDER: CostKey[] = [
@@ -343,8 +347,8 @@ export default function TccVehicleCostChart(props: TccVehicleCostChartProps) {
                     tickFormatter={yFmt}
                     tickLine={false}
                     axisLine={false}
-                    domain={[0, 10000]}
-                    ticks={[0, 2500, 5000, 7500, 10000]}
+                    domain={[0, 8000]}
+                    ticks={[0, 2000, 4000, 6000, 8000]}
                     width={60}
                     tick={{ fontFamily: "Rubik, sans-serif", fontSize: 12, fill: inkColor } as any}
                   />
@@ -444,7 +448,7 @@ export default function TccVehicleCostChart(props: TccVehicleCostChartProps) {
         }
 
         .tcc-vcc-chart-${uid} {
-          min-width: 720px;
+          min-width: 960px;
           height: 560px;
         }
 
@@ -461,11 +465,11 @@ export default function TccVehicleCostChart(props: TccVehicleCostChartProps) {
           .tcc-vcc-legend-${uid} { font-size: 12px; gap: 8px 16px; }
           .tcc-vcc-swatch-${uid} { width: 12px; height: 12px; }
           .tcc-vcc-card-${uid} { padding: 12px 10px 16px; }
-          .tcc-vcc-chart-${uid} { height: 480px; min-width: 720px; }
+          .tcc-vcc-chart-${uid} { height: 480px; min-width: 960px; }
         }
         @media (max-width: 480px) {
           .tcc-vcc-h1-${uid} { font-size: 20px; }
-          .tcc-vcc-chart-${uid} { height: 440px; min-width: 720px; }
+          .tcc-vcc-chart-${uid} { height: 440px; min-width: 960px; }
         }
       `}</style>
     </section>
